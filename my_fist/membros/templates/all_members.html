@@ -1,18 +1,233 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Membros — Baseline Tennis Club Admin</title>
+
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (apenas para desenvolvimento/estudo; compile em produção) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        court: {
+                            DEFAULT: '#183D2F',
+                            dark: '#102B21',
+                            light: '#245442',
+                        },
+                        cream: {
+                            DEFAULT: '#F6F3EC',
+                            dark: '#ECE7DC',
+                        },
+                        clay: {
+                            DEFAULT: '#C25D3E',
+                            hover: '#A94D31',
+                            soft: '#F5E6E0',
+                        },
+                        sage: '#DED8CC',
+                        charcoal: '#1F2A24',
+                        slate: '#55635C',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
+<body class="bg-cream text-charcoal font-sans antialiased min-h-screen flex flex-col selection:bg-clay selection:text-white">
 
-    <h1>Membros</h1>
+    <!-- Barra de Navegação Superior -->
+    <header class="sticky top-0 z-40 bg-court text-cream border-b border-court-dark shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18">
 
-    <ul>
-        {% for x in mymembers %}
-            <li>{{ x.nome }} {{ x.sobrenome }}</li>
-        {% endfor %}
-    </ul>
+                <!-- Logo e Badge ADMIN -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-full bg-court-light border border-cream/20 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.5" stroke="#F6F3EC" stroke-width="1.75"/>
+                            <path d="M4.5 6.8C7.2 8.2 9 10.1 9 12C9 13.9 7.2 15.8 4.5 17.2" stroke="#F6F3EC" stroke-width="1.75" stroke-linecap="round"/>
+                            <path d="M19.5 6.8C16.8 8.2 15 10.1 15 12C15 13.9 16.8 15.8 19.5 17.2" stroke="#F6F3EC" stroke-width="1.75" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-serif font-semibold text-lg sm:text-xl tracking-tight text-cream">Baseline Tennis Club</span>
+                        <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest rounded bg-clay text-white">Admin</span>
+                    </div>
+                </a>
+
+                {# Links Desktop: substitua '#' pela tag de URL do Django quando criar as rotas #}
+                <nav class="hidden md:flex items-center gap-7" aria-label="Navegação administrativa">
+                    <a href="#membros" class="relative py-1 text-sm font-medium text-white">
+                        Membros
+                        <span class="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-clay rounded-full"></span>
+                    </a>
+                    <a href="#" class="text-sm font-medium text-cream/70 hover:text-cream transition-colors">Quadras</a>
+                    <a href="#" class="text-sm font-medium text-cream/70 hover:text-cream transition-colors">Agenda</a>
+                    <span class="h-4 w-px bg-cream/20" aria-hidden="true"></span>
+                    <a href="#" class="inline-flex items-center gap-1 text-sm font-medium text-cream/85 hover:text-white transition-colors">
+                        Site Público
+                        <span aria-hidden="true" class="text-xs">&nearr;</span>
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-cream hover:bg-court-light focus:outline-none focus:ring-2 focus:ring-clay" aria-controls="mobile-menu" aria-expanded="false" aria-label="Alternar menu">
+                    <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-court-dark bg-court-dark/95">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#membros" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-white bg-court-light/60 border-l-2 border-clay">Membros</a>
+                <a href="#" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-cream/75 hover:text-white hover:bg-court-light/40">Quadras</a>
+                <a href="#" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-cream/75 hover:text-white hover:bg-court-light/40">Agenda</a>
+                <a href="#" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-cream/85 hover:text-white hover:bg-court-light/40">Site Público &nearr;</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main id="membros" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Cabeçalho da Página -->
+        <div class="mb-8">
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-court tracking-tight">Membros</h1>
+            <p class="text-sm sm:text-base text-slate mt-1.5">
+                Lista renderizada diretamente pelo Django a partir de <code class="font-mono text-xs bg-cream-dark px-1.5 py-0.5 rounded border border-sage">mymembers</code> (<code class="font-mono text-xs bg-cream-dark px-1.5 py-0.5 rounded border border-sage">nome</code>, <code class="font-mono text-xs bg-cream-dark px-1.5 py-0.5 rounded border border-sage">sobrenome</code>).
+            </p>
+        </div>
+
+        <!-- Cards de Resumo -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-8" aria-label="Resumo do diretório">
+            <div class="bg-white rounded-xl border border-sage px-5 py-4 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-slate">Total de Membros</p>
+                    <p class="font-serif text-3xl font-semibold text-court mt-1">{{ mymembers|length }}</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-court border border-sage">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-sage px-5 py-4 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-slate">Origem dos Dados</p>
+                    <p class="font-serif text-xl sm:text-2xl font-semibold text-court mt-1.5">Django Template</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-clay-soft flex items-center justify-center text-clay border border-clay/20">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card da Lista de Membros -->
+        <section class="bg-white rounded-2xl border border-sage shadow-sm overflow-hidden">
+
+            <!-- Cabeçalho Visual das Colunas (Desktop) -->
+            <div class="hidden sm:grid sm:grid-cols-[3.5rem_1.5fr_1fr_1fr] items-center gap-4 px-6 py-3.5 border-b border-sage bg-cream/60 text-xs font-semibold uppercase tracking-wider text-slate" aria-hidden="true">
+                <span>#</span>
+                <span>Membro</span>
+                <span>Nome</span>
+                <span>Sobrenome</span>
+            </div>
+
+            {# Estrutura original mantida: ul + loop for x in mymembers + li #}
+            <ul class="divide-y divide-sage/60 text-sm">
+                {% for x in mymembers %}
+                    <li class="px-4 sm:px-6 py-3.5 hover:bg-cream/60 transition-colors grid grid-cols-1 sm:grid-cols-[3.5rem_1.5fr_1fr_1fr] items-center gap-2 sm:gap-4">
+                        <span class="hidden sm:inline text-slate font-mono text-xs">{{ forloop.counter }}</span>
+                        <div class="flex items-center justify-between sm:justify-start gap-3 min-w-0">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-8 h-8 rounded-full {% cycle 'bg-court' 'bg-clay' %} text-white text-xs font-semibold flex items-center justify-center shrink-0" aria-hidden="true">
+                                    {{ x.nome|default:""|first|upper }}{{ x.sobrenome|default:""|first|upper }}
+                                </span>
+                                <span class="font-medium text-charcoal truncate">{{ x.nome }} {{ x.sobrenome }}</span>
+                            </div>
+                            <span class="sm:hidden text-xs font-mono text-slate shrink-0">#{{ forloop.counter }}</span>
+                        </div>
+                        <span class="hidden sm:inline text-slate truncate">{{ x.nome }}</span>
+                        <span class="hidden sm:inline text-slate truncate">{{ x.sobrenome }}</span>
+                    </li>
+                {% empty %}
+                    <li class="px-6 py-16 text-center">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-cream border border-sage flex items-center justify-center text-court/70 mb-4">
+                            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect x="4" y="6" width="28" height="24" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                                <line x1="8" y1="6" x2="8" y2="30" stroke="currentColor" stroke-width="1.4"/>
+                                <line x1="28" y1="6" x2="28" y2="30" stroke="currentColor" stroke-width="1.4"/>
+                                <line x1="4" y1="18" x2="32" y2="18" stroke="#C25D3E" stroke-width="1.8" stroke-dasharray="3 2"/>
+                                <line x1="8" y1="12" x2="28" y2="12" stroke="currentColor" stroke-width="1.2"/>
+                                <line x1="8" y1="24" x2="28" y2="24" stroke="currentColor" stroke-width="1.2"/>
+                                <line x1="18" y1="12" x2="18" y2="24" stroke="currentColor" stroke-width="1.2"/>
+                            </svg>
+                        </div>
+                        <h2 class="font-serif text-xl font-semibold text-court">Nenhum membro cadastrado</h2>
+                        <p class="text-sm text-slate mt-1.5 max-w-sm mx-auto">
+                            Adicione registros no modelo de membros para vê-los listados aqui.
+                        </p>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <!-- Rodapé do Card -->
+            <div class="px-6 py-3.5 border-t border-sage bg-cream/40 flex items-center justify-between text-xs text-slate">
+                <span>{{ mymembers|length }} membro{{ mymembers|length|pluralize:"s" }} cadastrado{{ mymembers|length|pluralize:"s" }}</span>
+                <span class="hidden sm:inline font-mono text-[11px]">Baseline Admin</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé Minimalista -->
+    <footer class="mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3">
+                <div class="h-px flex-1 bg-sage"></div>
+                <span class="w-2 h-2 rounded-full bg-clay/70"></span>
+                <div class="h-px flex-1 bg-sage"></div>
+            </div>
+            <div class="py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate">
+                <p>Baseline Tennis Club &middot; Painel Administrativo</p>
+                <p>Template Django</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Apenas controle do menu mobile; a lista é 100% renderizada pelo Django -->
+    <script>
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const iconMenu = document.getElementById("icon-menu");
+        const iconClose = document.getElementById("icon-close");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+            mobileMenuBtn.setAttribute("aria-expanded", String(!expanded));
+            mobileMenu.classList.toggle("hidden");
+            iconMenu.classList.toggle("hidden");
+            iconClose.classList.toggle("hidden");
+        });
+    </script>
 </body>
 </html>
