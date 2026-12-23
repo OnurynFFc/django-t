@@ -9,3 +9,7 @@ def membros(request):
         'mymembers': mymebers,
     }
     return render(request,'all_members.html',context)
+
+def home(request):
+    template = loader.get_template('index.html')
+    return HttpResponse(template.render())
