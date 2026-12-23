@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members — Baseline Tennis Club Admin</title>
+
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        court: {
+                            DEFAULT: '#183D2F',
+                            dark: '#102B21',
+                            light: '#245442',
+                        },
+                        cream: {
+                            DEFAULT: '#F6F3EC',
+                            dark: '#ECE7DC',
+                        },
+                        clay: {
+                            DEFAULT: '#C25D3E',
+                            hover: '#A94D31',
+                            soft: '#F5E6E0',
+                        },
+                        sage: '#DED8CC',
+                        charcoal: '#1F2A24',
+                        slate: '#55635C',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased min-h-screen flex flex-col selection:bg-clay selection:text-white">
+
+    <!-- 1. Top Navigation Bar (Deep Court Green) -->
+    <header class="sticky top-0 z-40 bg-court text-cream border-b border-court-dark shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18">
+
+                <!-- Brand Emblem & Name + ADMIN Badge -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-full bg-court-light border border-cream/20 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                        <!-- Custom Inline SVG Tennis Ball Emblem -->
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.5" stroke="#F6F3EC" stroke-width="1.75"/>
+                            <path d="M4.5 6.8C7.2 8.2 9 10.1 9 12C9 13.9 7.2 15.8 4.5 17.2" stroke="#F6F3EC" stroke-width="1.75" stroke-linecap="round"/>
+                            <path d="M19.5 6.8C16.8 8.2 15 10.1 15 12C15 13.9 16.8 15.8 19.5 17.2" stroke="#F6F3EC" stroke-width="1.75" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-serif font-semibold text-lg sm:text-xl tracking-tight text-cream">Baseline Tennis Club</span>
+                        <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest rounded bg-clay text-white">Admin</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7" aria-label="Admin Navigation">
+                    <a href="#members" class="relative py-1 text-sm font-medium text-white">
+                        Members
+                        <span class="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-clay rounded-full"></span>
+                    </a>
+                    <a href="#courts" onclick="return false;" class="text-sm font-medium text-cream/70 hover:text-cream transition-colors">Courts</a>
+                    <a href="#schedule" onclick="return false;" class="text-sm font-medium text-cream/70 hover:text-cream transition-colors">Schedule</a>
+                    <span class="h-4 w-px bg-cream/20" aria-hidden="true"></span>
+                    <a href="index.html" class="inline-flex items-center gap-1 text-sm font-medium text-cream/85 hover:text-white transition-colors">
+                        Public Site
+                        <span aria-hidden="true" class="text-xs">&nearr;</span>
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-cream hover:bg-court-light focus:outline-none focus:ring-2 focus:ring-clay" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle admin menu">
+                    <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-court-dark bg-court-dark/95">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#members" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-white bg-court-light/60 border-l-2 border-clay">Members</a>
+                <a href="#courts" onclick="return false;" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-cream/75 hover:text-white hover:bg-court-light/40">Courts</a>
+                <a href="#schedule" onclick="return false;" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-cream/75 hover:text-white hover:bg-court-light/40">Schedule</a>
+                <a href="index.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-cream/85 hover:text-white hover:bg-court-light/40">Public Site &nearr;</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Unobtrusive Preview Banner -->
+    <div class="bg-[#FDF6E7] border-b border-[#E8D8B8] text-[#6B5023]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2.5 text-xs sm:text-sm">
+            <svg class="w-4 h-4 shrink-0 text-[#B47D24]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p>
+                <strong class="font-semibold">Visual Preview</strong> &mdash; Displaying sample records to preview the Django template layout (<code class="font-mono text-[11px] sm:text-xs bg-[#F3E7CC] px-1.5 py-0.5 rounded">all_members.html</code>).
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="members" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- 3. Page Header Section -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
+            <div>
+                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-court tracking-tight">Members</h1>
+                <p class="text-sm sm:text-base text-slate mt-1.5">
+                    Directory rendered from the <span class="font-medium text-charcoal">Member</span> model (<code class="font-mono text-xs bg-cream-dark px-1.5 py-0.5 rounded border border-sage">firstname</code>, <code class="font-mono text-xs bg-cream-dark px-1.5 py-0.5 rounded border border-sage">lastname</code>).
+                </p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="reset-filters-btn" type="button" class="hidden text-sm font-medium text-clay hover:text-clay-hover underline underline-offset-4 transition-colors px-2 py-2">
+                    Reset Filters
+                </button>
+                <button id="export-csv-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-court text-cream text-sm font-medium hover:bg-court-light transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-court">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    Export CSV
+                </button>
+            </div>
+        </div>
+
+        <!-- 4. Compact 3-Card Summary Strip -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 mb-8" aria-label="Directory summary">
+            <div class="bg-white rounded-xl border border-sage px-5 py-4 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-slate">Total Members</p>
+                    <p id="stat-total" class="font-serif text-3xl font-semibold text-court mt-1">12</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-court border border-sage">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-sage px-5 py-4 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-slate">Currently Showing</p>
+                    <p id="stat-showing" class="font-serif text-3xl font-semibold text-clay mt-1">12</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-clay-soft flex items-center justify-center text-clay border border-clay/20">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-sage px-5 py-4 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-slate">Data Source</p>
+                    <p class="font-serif text-xl sm:text-2xl font-semibold text-court mt-1.5">Member Model</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-court border border-sage">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Directory Card -->
+        <section class="bg-white rounded-2xl border border-sage shadow-sm overflow-hidden">
+
+            <!-- Toolbar -->
+            <div class="p-4 sm:p-5 border-b border-sage bg-cream/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                
+                <!-- Live Search Input -->
+                <div class="relative flex-1 max-w-md">
+                    <label for="search-input" class="sr-only">Search members by first or last name</label>
+                    <svg class="w-4 h-4 text-slate absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input id="search-input" type="search" placeholder="Search by first or last name..." class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-sage bg-white text-sm text-charcoal placeholder:text-slate/60 focus:outline-none focus:ring-2 focus:ring-court focus:border-court transition-shadow">
+                </div>
+
+                <!-- Right Controls: Letter Filter + Sort Toggle -->
+                <div class="flex items-center gap-2.5">
+                    <div class="relative">
+                        <label for="letter-filter" class="sr-only">Filter by first letter</label>
+                        <select id="letter-filter" class="appearance-none pl-3.5 pr-8 py-2.5 rounded-lg border border-sage bg-white text-sm font-medium text-charcoal focus:outline-none focus:ring-2 focus:ring-court focus:border-court cursor-pointer">
+                            <option value="ALL">All Letters</option>
+                        </select>
+                        <svg class="w-4 h-4 text-slate absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </div>
+
+                    <button id="sort-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-sage bg-white text-sm font-medium text-charcoal hover:bg-cream transition-colors focus:outline-none focus:ring-2 focus:ring-court whitespace-nowrap" aria-label="Toggle alphabetical sort order">
+                        <svg class="w-4 h-4 text-court" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/>
+                        </svg>
+                        <span id="sort-label">A &ndash; Z</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Semantic HTML Table (Desktop / Tablet) -->
+            <div id="table-container" class="hidden sm:block overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-sage bg-cream/60 text-xs font-semibold uppercase tracking-wider text-slate">
+                            <th scope="col" class="px-6 py-3.5 w-16">#</th>
+                            <th scope="col" class="px-6 py-3.5">Member</th>
+                            <th scope="col" class="px-6 py-3.5">First Name</th>
+                            <th scope="col" class="px-6 py-3.5">Last Name</th>
+                            <th scope="col" class="px-6 py-3.5 text-right w-28">Actions</th>
+                        </tr>
+                    </thead>
+                    <!-- Django template loop equivalent: {% for x in mymembers %} ... {% endfor %} -->
+                    <tbody id="members-table-body" class="divide-y divide-sage/60 text-sm"></tbody>
+                </table>
+            </div>
+
+            <!-- Stacked Cards View (Mobile) -->
+            <div id="members-mobile-list" class="sm:hidden divide-y divide-sage/60"></div>
+
+            <!-- Empty State (matching Django's {% empty %} branch) -->
+            <div id="empty-state" class="hidden px-6 py-16 text-center">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-cream border border-sage flex items-center justify-center text-court/70 mb-4">
+                    <!-- Minimalist Tennis Court Inline SVG -->
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="4" y="6" width="28" height="24" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                        <line x1="8" y1="6" x2="8" y2="30" stroke="currentColor" stroke-width="1.4"/>
+                        <line x1="28" y1="6" x2="28" y2="30" stroke="currentColor" stroke-width="1.4"/>
+                        <line x1="4" y1="18" x2="32" y2="18" stroke="#C25D3E" stroke-width="1.8" stroke-dasharray="3 2"/>
+                        <line x1="8" y1="12" x2="28" y2="12" stroke="currentColor" stroke-width="1.2"/>
+                        <line x1="8" y1="24" x2="28" y2="24" stroke="currentColor" stroke-width="1.2"/>
+                        <line x1="18" y1="12" x2="18" y2="24" stroke="currentColor" stroke-width="1.2"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-court">No members match your search</h3>
+                <p class="text-sm text-slate mt-1.5 max-w-sm mx-auto">
+                    Try adjusting your search term or clearing the letter filter.
+                </p>
+                <button id="empty-clear-btn" type="button" class="mt-5 inline-flex items-center px-4 py-2 rounded-lg border border-court text-court text-sm font-medium hover:bg-court hover:text-cream transition-colors">
+                    Clear Search
+                </button>
+            </div>
+
+            <!-- Table Footer Count -->
+            <div class="px-6 py-3.5 border-t border-sage bg-cream/40 flex items-center justify-between text-xs text-slate">
+                <span id="footer-count">Showing 12 of 12 members</span>
+                <span class="hidden sm:inline font-mono text-[11px]">&#123;% for x in mymembers %&#125;</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. Minimal Footer with Subtle Court-Line Divider -->
+    <footer class="mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3">
+                <div class="h-px flex-1 bg-sage"></div>
+                <span class="w-2 h-2 rounded-full bg-clay/70"></span>
+                <div class="h-px flex-1 bg-sage"></div>
+            </div>
+            <div class="py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate">
+                <p>Baseline Tennis Club &middot; Admin Directory Preview</p>
+                <p>Django Template Preview (<code class="font-mono">all_members.html</code>)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightweight Member Detail Modal -->
+    <div id="member-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-court-dark/50 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="modal-member-name">
+        <div id="modal-panel" class="bg-white rounded-2xl border border-sage shadow-xl w-full max-w-md overflow-hidden transform transition-all">
+            <div class="px-6 py-5 border-b border-sage bg-cream/50 flex items-center justify-between">
+                <div class="flex items-center gap-3.5">
+                    <div id="modal-avatar" class="w-11 h-11 rounded-full flex items-center justify-center text-white font-semibold text-sm shadow-sm"></div>
+                    <div>
+                        <h2 id="modal-member-name" class="font-serif text-xl font-semibold text-court leading-tight"></h2>
+                        <p class="text-xs text-slate mt-0.5">Member Record</p>
+                    </div>
+                </div>
+                <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-slate hover:text-charcoal hover:bg-cream-dark transition-colors" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-3.5 rounded-xl bg-cream/60 border border-sage">
+                        <p class="text-[11px] font-medium uppercase tracking-wider text-slate">First Name</p>
+                        <p id="modal-firstname" class="text-sm font-semibold text-charcoal mt-1"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-cream/60 border border-sage">
+                        <p class="text-[11px] font-medium uppercase tracking-wider text-slate">Last Name</p>
+                        <p id="modal-lastname" class="text-sm font-semibold text-charcoal mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- Developer Tip for Extending the Django Model -->
+                <div class="p-4 rounded-xl bg-clay-soft/60 border border-clay/20 text-xs text-charcoal/85 leading-relaxed">
+                    <p class="font-semibold text-clay mb-1">Extend your Django Member model</p>
+                    <p>
+                        To display contact details, membership plans, or status here, add fields such as
+                        <code class="font-mono bg-white/80 px-1 py-0.5 rounded">email</code>,
+                        <code class="font-mono bg-white/80 px-1 py-0.5 rounded">tier</code>, and
+                        <code class="font-mono bg-white/80 px-1 py-0.5 rounded">status</code> to your <code class="font-mono bg-white/80 px-1 py-0.5 rounded">Member</code> class in <code class="font-mono bg-white/80 px-1 py-0.5 rounded">models.py</code> and run migrations.
+                    </p>
+                </div>
+
+                <div class="flex justify-end">
+                    <button id="modal-done-btn" type="button" class="px-5 py-2.5 rounded-lg bg-court text-cream text-sm font-medium hover:bg-court-light transition-colors">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample records matching Django's Member model (firstname, lastname)
+        const mymembers = [
+            { firstname: "Lucas", lastname: "Mendes" },
+            { firstname: "Hannah", lastname: "Carter" },
+            { firstname: "Priya", lastname: "Nair" },
+            { firstname: "Mateo", lastname: "Rojas" },
+            { firstname: "Claire", lastname: "Dubois" },
+            { firstname: "Kenji", lastname: "Tanaka" },
+            { firstname: "Sofia", lastname: "Alvarez" },
+            { firstname: "Daniel", lastname: "Okafor" },
+            { firstname: "Maya", lastname: "Patel" },
+            { firstname: "Thomas", lastname: "Lindqvist" },
+            { firstname: "Beatriz", lastname: "Costa" },
+            { firstname: "Noah", lastname: "Bennett" }
+        ];
+
+        // UI State
+        let searchQuery = "";
+        let selectedLetter = "ALL";
+        let sortAsc = true;
+
+        // DOM Elements
+        const tableBody = document.getElementById("members-table-body");
+        const mobileList = document.getElementById("members-mobile-list");
+        const tableContainer = document.getElementById("table-container");
+        const emptyState = document.getElementById("empty-state");
+        const searchInput = document.getElementById("search-input");
+        const letterFilter = document.getElementById("letter-filter");
+        const sortToggleBtn = document.getElementById("sort-toggle-btn");
+        const sortLabel = document.getElementById("sort-label");
+        const resetFiltersBtn = document.getElementById("reset-filters-btn");
+        const emptyClearBtn = document.getElementById("empty-clear-btn");
+        const exportCsvBtn = document.getElementById("export-csv-btn");
+        const statTotal = document.getElementById("stat-total");
+        const statShowing = document.getElementById("stat-showing");
+        const footerCount = document.getElementById("footer-count");
+
+        // Modal Elements
+        const modal = document.getElementById("member-modal");
+        const modalAvatar = document.getElementById("modal-avatar");
+        const modalMemberName = document.getElementById("modal-member-name");
+        const modalFirstname = document.getElementById("modal-firstname");
+        const modalLastname = document.getElementById("modal-lastname");
+        const modalCloseBtn = document.getElementById("modal-close-btn");
+        const modalDoneBtn = document.getElementById("modal-done-btn");
+
+        // Populate quick-letter dropdown based on available first names
+        function initLetterFilter() {
+            const letters = [...new Set(mymembers.map(m => m.firstname.charAt(0).toUpperCase()))].sort();
+            letters.forEach(letter => {
+                const option = document.createElement("option");
+                option.value = letter;
+                option.textContent = `Starts with "${letter}"`;
+                letterFilter.appendChild(option);
+            });
+        }
+
+        // Compute initials and alternating court/clay avatar background
+        function getInitials(member) {
+            return `${member.firstname.charAt(0)}${member.lastname.charAt(0)}`.toUpperCase();
+        }
+
+        function getAvatarBg(index) {
+            return index % 2 === 0 ? "bg-court" : "bg-clay";
+        }
+
+        // Return filtered and sorted members list
+        function getVisibleMembers() {
+            const q = searchQuery.trim().toLowerCase();
+            return mymembers
+                .filter(member => {
+                    const fullName = `${member.firstname} ${member.lastname}`.toLowerCase();
+                    const matchesSearch = !q ||
+                        member.firstname.toLowerCase().includes(q) ||
+                        member.lastname.toLowerCase().includes(q) ||
+                        fullName.includes(q);
+                    const matchesLetter = selectedLetter === "ALL" ||
+                        member.firstname.charAt(0).toUpperCase() === selectedLetter;
+                    return matchesSearch && matchesLetter;
+                })
+                .sort((a, b) => {
+                    const nameA = `${a.firstname} ${a.lastname}`.toLowerCase();
+                    const nameB = `${b.firstname} ${b.lastname}`.toLowerCase();
+                    return sortAsc ? nameA.localeCompare(nameB) : nameB.localeCompare(nameA);
+                });
+        }
+
+        // Render table rows, mobile cards, empty state, and KPIs
+        function renderMembers() {
+            const visible = getVisibleMembers();
+            const isFiltered = searchQuery.trim() !== "" || selectedLetter !== "ALL";
+
+            statTotal.textContent = String(mymembers.length);
+            statShowing.textContent = String(visible.length);
+            footerCount.textContent = `Showing ${visible.length} of ${mymembers.length} members`;
+            resetFiltersBtn.classList.toggle("hidden", !isFiltered);
+
+            if (visible.length === 0) {
+                tableBody.innerHTML = "";
+                mobileList.innerHTML = "";
+                tableContainer.classList.add("hidden");
+                mobileList.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            tableContainer.classList.remove("hidden");
+            tableContainer.classList.add("sm:block");
+            mobileList.classList.remove("hidden");
+
+            // Desktop table rows
+            tableBody.innerHTML = visible.map((x, idx) => `
+                <tr class="hover:bg-cream/60 transition-colors">
+                    <td class="px-6 py-3.5 text-slate font-mono text-xs">${idx + 1}</td>
+                    <td class="px-6 py-3.5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full ${getAvatarBg(idx)} text-white text-xs font-semibold flex items-center justify-center shrink-0">
+                                ${getInitials(x)}
+                            </span>
+                            <span class="font-medium text-charcoal">${x.firstname} ${x.lastname}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-3.5 text-slate">${x.firstname}</td>
+                    <td class="px-6 py-3.5 text-slate">${x.lastname}</td>
+                    <td class="px-6 py-3.5 text-right">
+                        <button type="button" data-index="${idx}" class="view-member-btn inline-flex items-center px-3 py-1.5 rounded-md border border-sage bg-white text-xs font-medium text-court hover:bg-court hover:text-cream hover:border-court transition-colors">
+                            View
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+
+            // Mobile stacked cards
+            mobileList.innerHTML = visible.map((x, idx) => `
+                <div class="p-4 flex items-center justify-between gap-3 hover:bg-cream/50 transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-full ${getAvatarBg(idx)} text-white text-xs font-semibold flex items-center justify-center shrink-0">
+                            ${getInitials(x)}
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-sm font-medium text-charcoal truncate">${x.firstname} ${x.lastname}</p>
+                            <p class="text-xs text-slate">#${idx + 1}</p>
+                        </div>
+                    </div>
+                    <button type="button" data-index="${idx}" class="view-member-btn shrink-0 px-3 py-1.5 rounded-md border border-sage bg-white text-xs font-medium text-court hover:bg-court hover:text-cream transition-colors">
+                        View
+                    </button>
+                </div>
+            `).join("");
+
+            // Bind View buttons to open modal
+            document.querySelectorAll(".view-member-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const memberIdx = Number(btn.getAttribute("data-index"));
+                    openModal(visible[memberIdx], memberIdx);
+                });
+            });
+        }
+
+        // Reset search and letter filter
+        function resetFilters() {
+            searchQuery = "";
+            selectedLetter = "ALL";
+            searchInput.value = "";
+            letterFilter.value = "ALL";
+            renderMembers();
+        }
+
+        // Export visible rows to CSV
+        function exportCSV() {
+            const visible = getVisibleMembers();
+            if (visible.length === 0) return;
+
+            const headers = ["#", "First Name", "Last Name"];
+            const rows = visible.map((m, i) => [
+                i + 1,
+                `"${m.firstname.replace(/"/g, '""')}"`,
+                `"${m.lastname.replace(/"/g, '""')}"`
+            ]);
+            const csvContent = [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.setAttribute("download", "baseline-tennis-members.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // Modal controls
+        function openModal(member, idx) {
+            modalAvatar.textContent = getInitials(member);
+            modalAvatar.className = `w-11 h-11 rounded-full flex items-center justify-center text-white font-semibold text-sm shadow-sm ${getAvatarBg(idx)}`;
+            modalMemberName.textContent = `${member.firstname} ${member.lastname}`;
+            modalFirstname.textContent = member.firstname;
+            modalLastname.textContent = member.lastname;
+            modal.classList.remove("hidden");
+        }
+
+        function closeModal() {
+            modal.classList.add("hidden");
+        }
+
+        // Event Listeners
+        searchInput.addEventListener("input", e => {
+            searchQuery = e.target.value;
+            renderMembers();
+        });
+
+        letterFilter.addEventListener("change", e => {
+            selectedLetter = e.target.value;
+            renderMembers();
+        });
+
+        sortToggleBtn.addEventListener("click", () => {
+            sortAsc = !sortAsc;
+            sortLabel.innerHTML = sortAsc ? "A &ndash; Z" : "Z &ndash; A";
+            renderMembers();
+        });
+
+        resetFiltersBtn.addEventListener("click", resetFilters);
+        emptyClearBtn.addEventListener("click", resetFilters);
+        exportCsvBtn.addEventListener("click", exportCSV);
+
+        modalCloseBtn.addEventListener("click", closeModal);
+        modalDoneBtn.addEventListener("click", closeModal);
+        modal.addEventListener("click", e => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+                closeModal();
+            }
+        });
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const iconMenu = document.getElementById("icon-menu");
+        const iconClose = document.getElementById("icon-close");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+            mobileMenuBtn.setAttribute("aria-expanded", String(!expanded));
+            mobileMenu.classList.toggle("hidden");
+            iconMenu.classList.toggle("hidden");
+            iconClose.classList.toggle("hidden");
+        });
+
+        // Initialize Page
+        initLetterFilter();
+        renderMembers();
+    </script>
+</body>
+</html>
