@@ -5,5 +5,5 @@ from . import views
 urlpatterns= [
     path('membros/', views.membros, name="membros"),
     path('',views.home, name="home"),#terminar de configurar
-    path('membros/<int:id>/', views.detalhes_membro, name="datlhes_membro"),
+    path('membros/<int:id>/', views.detalhes_membro, name="datalhes_membro"),
 ]
