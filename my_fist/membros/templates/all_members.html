@@ -163,7 +163,7 @@
                                 <span class="w-8 h-8 rounded-full {% cycle 'bg-court' 'bg-clay' %} text-white text-xs font-semibold flex items-center justify-center shrink-0" aria-hidden="true">
                                     {{ x.nome|default:""|first|upper }}{{ x.sobrenome|default:""|first|upper }}
                                 </span>
-                                <span class="font-medium text-charcoal truncate">{{ x.nome }} {{ x.sobrenome }}</span>
+                                <a href="{% url 'detalhes_membro' x.id %}"class="font-medium text-charcoal truncate hover:underline">{{ x.nome }} {{ x.sobrenome }}</a>
                             </div>
                             <span class="sm:hidden text-xs font-mono text-slate shrink-0">#{{ forloop.counter }}</span>
                         </div>

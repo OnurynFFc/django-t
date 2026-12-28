@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ membro.nome }} {{ membro.sobrenome }}</title>
+</head>
+<body>
+
+    <h1>{{ membro.nome }} {{ membro.sobrenome }}</h1>
+
+    <p>Telefone: {{ membro.telefone|default:"Não informado" }}</p>
+
+    <p>Membro desde: {{ membro.data_entrada|date:"d/m/Y"|default:"Data não informada" }}</p>
+
+    <p>
+        <a href="{% url 'membros' %}">Voltar à lista</a>
+    </p>
+
+</body>
+</html>
