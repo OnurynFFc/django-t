@@ -18,3 +18,9 @@ def detalhes_membro(request, id):
     membro = get_object_or_404(Membro, pk=id)
 
     return render(request, "detalhes_membro.html", {"membro": membro})
+
+def testing(request):
+    context = {
+        'fruits': ['Apple', 'Banana', 'Cherry'],
+    }
+    return render(request, 'template.html', context)
