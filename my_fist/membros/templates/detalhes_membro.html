@@ -1,20 +1,182 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <title>{{ membro.nome }} {{ membro.sobrenome }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ membro.nome }} {{ membro.sobrenome }} — Baseline Tennis Club Admin</title>
+
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos do painel compilados com Tailwind CSS. -->
+    <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,-apple-system,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.-bottom-0\.5{bottom:-.125rem}.left-0{left:0}.right-0{right:0}.top-0{top:0}.top-1\/2{top:50%}.isolate{isolation:isolate}.-z-10{z-index:-10}.z-40{z-index:40}.mx-auto{margin-left:auto;margin-right:auto}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-0\.5{height:.125rem}.h-11{height:2.75rem}.h-16{height:4rem}.h-2{height:.5rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-full{height:100%}.h-px{height:1px}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-16{width:4rem}.w-2{width:.5rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.flex-col{flex-direction:column}.place-items-center{place-items:center}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-5{gap:1.25rem}.gap-7{gap:1.75rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-sage>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(222 216 204/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.scroll-smooth{scroll-behavior:smooth}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-clay{--tw-border-opacity:1;border-color:rgb(194 93 62/var(--tw-border-opacity,1))}.border-court-dark{--tw-border-opacity:1;border-color:rgb(16 43 33/var(--tw-border-opacity,1))}.border-cream\/20{border-color:hsla(42,36%,95%,.2)}.border-sage{--tw-border-opacity:1;border-color:rgb(222 216 204/var(--tw-border-opacity,1))}.bg-clay{--tw-bg-opacity:1;background-color:rgb(194 93 62/var(--tw-bg-opacity,1))}.bg-clay\/70{background-color:rgba(194,93,62,.7)}.bg-court{--tw-bg-opacity:1;background-color:rgb(24 61 47/var(--tw-bg-opacity,1))}.bg-court-dark\/95{background-color:rgba(16,43,33,.95)}.bg-court-light{--tw-bg-opacity:1;background-color:rgb(36 84 66/var(--tw-bg-opacity,1))}.bg-court-light\/60{background-color:rgba(36,84,66,.6)}.bg-cream{--tw-bg-opacity:1;background-color:rgb(246 243 236/var(--tw-bg-opacity,1))}.bg-cream\/20{background-color:hsla(42,36%,95%,.2)}.bg-sage{--tw-bg-opacity:1;background-color:rgb(222 216 204/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-2{padding:.5rem}.p-3{padding:.75rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-9{padding-top:2.25rem;padding-bottom:2.25rem}.pl-\[3\.75rem\]{padding-left:3.75rem}.font-sans{font-family:Inter,system-ui,-apple-system,sans-serif}.font-serif{font-family:Playfair Display,Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-charcoal{--tw-text-opacity:1;color:rgb(31 42 36/var(--tw-text-opacity,1))}.text-court{--tw-text-opacity:1;color:rgb(24 61 47/var(--tw-text-opacity,1))}.text-cream{--tw-text-opacity:1;color:rgb(246 243 236/var(--tw-text-opacity,1))}.text-cream\/70{color:hsla(42,36%,95%,.7)}.text-cream\/75{color:hsla(42,36%,95%,.75)}.text-cream\/80{color:hsla(42,36%,95%,.8)}.text-cream\/85{color:hsla(42,36%,95%,.85)}.text-slate{--tw-text-opacity:1;color:rgb(85 99 92/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-60{opacity:.6}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-cream\/50{--tw-ring-color:hsla(42,36%,95%,.5)}.ring-offset-4{--tw-ring-offset-width:4px}.ring-offset-court{--tw-ring-offset-color:#183d2f}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-clay ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(194 93 62/var(--tw-bg-opacity,1))}.selection\:bg-clay ::selection{--tw-bg-opacity:1;background-color:rgb(194 93 62/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-clay::-moz-selection{--tw-bg-opacity:1;background-color:rgb(194 93 62/var(--tw-bg-opacity,1))}.selection\:bg-clay::selection{--tw-bg-opacity:1;background-color:rgb(194 93 62/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:bg-court-light:hover{--tw-bg-opacity:1;background-color:rgb(36 84 66/var(--tw-bg-opacity,1))}.hover\:bg-court-light\/40:hover{background-color:rgba(36,84,66,.4)}.hover\:text-cream:hover{--tw-text-opacity:1;color:rgb(246 243 236/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-clay:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(194 93 62/var(--tw-ring-opacity,1))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:left-10{left:2.5rem}.sm\:h-20{height:5rem}.sm\:w-20{width:5rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-7{gap:1.75rem}.sm\:divide-x>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px*var(--tw-divide-x-reverse));border-left-width:calc(1px*(1 - var(--tw-divide-x-reverse)))}.sm\:divide-y-0>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(0px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(0px*var(--tw-divide-y-reverse))}.sm\:px-0{padding-left:0;padding-right:0}.sm\:px-10{padding-left:2.5rem;padding-right:2.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-0{padding-top:0;padding-bottom:0}.sm\:py-12{padding-top:3rem;padding-bottom:3rem}.sm\:py-14{padding-top:3.5rem;padding-bottom:3.5rem}.sm\:py-9{padding-top:2.25rem;padding-bottom:2.25rem}.sm\:pl-\[6\.25rem\]{padding-left:6.25rem}.sm\:pr-36{padding-right:9rem}.sm\:pr-8{padding-right:2rem}.sm\:pt-5{padding-top:1.25rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:opacity-100{opacity:1}}@media (min-width:768px){.md\:flex{display:flex}.md\:hidden{display:none}}@media (min-width:1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}
+    </style>
 </head>
-<body>
+<body class="bg-cream text-charcoal font-sans antialiased min-h-screen flex flex-col selection:bg-clay selection:text-white">
 
-    <h1>{{ membro.nome }} {{ membro.sobrenome }}</h1>
+    <!-- Barra de Navegação Superior -->
+    <header class="sticky top-0 z-40 bg-court text-cream border-b border-court-dark shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18">
 
-    <p>Telefone: {{ membro.telefone|default:"Não informado" }}</p>
+                <!-- Logo e Badge ADMIN -->
+                <a href="{% url 'membros' %}" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-full bg-court-light border border-cream/20 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.5" stroke="#F6F3EC" stroke-width="1.75"/>
+                            <path d="M4.5 6.8C7.2 8.2 9 10.1 9 12C9 13.9 7.2 15.8 4.5 17.2" stroke="#F6F3EC" stroke-width="1.75" stroke-linecap="round"/>
+                            <path d="M19.5 6.8C16.8 8.2 15 10.1 15 12C15 13.9 16.8 15.8 19.5 17.2" stroke="#F6F3EC" stroke-width="1.75" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-serif font-semibold text-lg sm:text-xl tracking-tight text-cream">Baseline Tennis Club</span>
+                        <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest rounded bg-clay text-white">Admin</span>
+                    </div>
+                </a>
 
-    <p>Membro desde: {{ membro.data_entrada|date:"d/m/Y"|default:"Data não informada" }}</p>
+                {# Links Desktop: substitua '#' pela tag de URL do Django quando criar as rotas #}
+                <nav class="hidden md:flex items-center gap-7" aria-label="Navegação administrativa">
+                    <a href="{% url 'membros' %}" class="relative py-1 text-sm font-medium text-white">
+                        Membros
+                        <span class="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-clay rounded-full"></span>
+                    </a>
+                    <a href="#" class="text-sm font-medium text-cream/70 hover:text-cream transition-colors">Quadras</a>
+                    <a href="#" class="text-sm font-medium text-cream/70 hover:text-cream transition-colors">Agenda</a>
+                    <span class="h-4 w-px bg-cream/20" aria-hidden="true"></span>
+                    <a href="/" class="inline-flex items-center gap-1 text-sm font-medium text-cream/85 hover:text-white transition-colors">
+                        Site Público
+                        <span aria-hidden="true" class="text-xs">&nearr;</span>
+                    </a>
+                </nav>
 
-    <p>
-        <a href="{% url 'membros' %}">Voltar à lista</a>
-    </p>
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-cream hover:bg-court-light focus:outline-none focus:ring-2 focus:ring-clay" aria-controls="mobile-menu" aria-expanded="false" aria-label="Alternar menu">
+                    <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
 
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-court-dark bg-court-dark/95">
+            <div class="px-4 py-3 space-y-1">
+                <a href="{% url 'membros' %}" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-white bg-court-light/60 border-l-2 border-clay">Membros</a>
+                <a href="#" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-cream/75 hover:text-white hover:bg-court-light/40">Quadras</a>
+                <a href="#" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-cream/75 hover:text-white hover:bg-court-light/40">Agenda</a>
+                <a href="/" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-cream/85 hover:text-white hover:bg-court-light/40">Site Público &nearr;</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main id="membros" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="max-w-3xl mx-auto sm:pt-5">
+            <a href="{% url 'membros' %}" class="inline-flex items-center gap-2 py-2 text-sm font-medium text-court hover:underline underline-offset-4">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 12H4m7-7-7 7 7 7"/>
+                </svg>
+                Voltar à lista de membros
+            </a>
+
+            <article class="mt-4 rounded-2xl overflow-hidden bg-white shadow-sm border border-sage" aria-labelledby="nome-membro">
+                <header class="relative isolate overflow-hidden bg-court text-cream px-6 py-9 sm:px-10 sm:py-14">
+                    <!-- Ilustração decorativa da quadra -->
+                    <svg class="absolute top-0 right-0 h-full -z-10 opacity-60 sm:opacity-100" viewBox="0 0 260 200" fill="none" aria-hidden="true">
+                        <g transform="rotate(32 185 98)" stroke="#F6F3EC" stroke-opacity=".2" stroke-width="1.6">
+                            <rect x="102" y="-84" width="210" height="370" fill="#245442" fill-opacity=".6"/>
+                            <path d="M128 -84V286 M286 -84V286 M102 101H312 M128 2H286 M128 200H286 M207 2V200"/>
+                        </g>
+                        <path d="M115 200Q134 110 207 78" stroke="#F6F3EC" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="5 6"/>
+                        <g transform="translate(211 76) rotate(-27)">
+                            <circle r="13" fill="#C25D3E"/>
+                            <path d="M-8 -10Q5 0 -8 10 M8 -10Q-5 0 8 10" stroke="#F6F3EC" stroke-width="1.6"/>
+                        </g>
+                    </svg>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7 sm:pr-36">
+                        <span class="grid place-items-center shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-cream text-court ring-1 ring-cream/50 ring-offset-4 ring-offset-court font-serif font-semibold text-2xl sm:text-3xl" aria-hidden="true">
+                            {{ membro.nome|first|upper }}{{ membro.sobrenome|first|upper }}
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-medium tracking-widest uppercase text-cream/80">Membro #{{ membro.id }}</p>
+                            <h1 id="nome-membro" class="mt-2 text-3xl sm:text-4xl font-serif font-semibold break-words">{{ membro.nome }} {{ membro.sobrenome }}</h1>
+                        </div>
+                    </div>
+                </header>
+
+                <dl class="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-sage px-6 py-2 sm:px-0 sm:py-9">
+                    <div class="relative pl-[3.75rem] py-5 sm:py-0 sm:pl-[6.25rem] sm:pr-8">
+                        <dt class="text-xs font-medium uppercase tracking-wider text-slate">
+                            <svg class="absolute top-1/2 -translate-y-1/2 left-0 sm:left-10 w-11 h-11 p-3 rounded-full bg-cream text-court" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 3h3l2 5-3 2a17 17 0 0 0 7 7l2-3 5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/>
+                            </svg>
+                            Telefone
+                        </dt>
+                        <dd class="mt-1 font-medium text-court break-words">
+                            {% if membro.telefone %}
+                                <a href="tel:{{ membro.telefone|cut:' ' }}" class="hover:underline underline-offset-4">{{ membro.telefone }}</a>
+                            {% else %}
+                                <span class="font-normal text-slate">Não informado</span>
+                            {% endif %}
+                        </dd>
+                    </div>
+                    <div class="relative pl-[3.75rem] py-5 sm:py-0 sm:pl-[6.25rem] sm:pr-8">
+                        <dt class="text-xs font-medium uppercase tracking-wider text-slate">
+                            <svg class="absolute top-1/2 -translate-y-1/2 left-0 sm:left-10 w-11 h-11 p-3 rounded-full bg-cream text-court" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                <path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>
+                            </svg>
+                            Membro desde
+                        </dt>
+                        <dd class="mt-1 font-medium text-court">
+                            {% if membro.data_entrada %}
+                                <time datetime="{{ membro.data_entrada|date:'Y-m-d' }}">{{ membro.data_entrada|date:"d/m/Y" }}</time>
+                            {% else %}
+                                <span class="font-normal text-slate">Data não informada</span>
+                            {% endif %}
+                        </dd>
+                    </div>
+                </dl>
+            </article>
+        </div>
+    </main>
+
+    <!-- Rodapé Minimalista -->
+    <footer class="mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3">
+                <div class="h-px flex-1 bg-sage"></div>
+                <span class="w-2 h-2 rounded-full bg-clay/70"></span>
+                <div class="h-px flex-1 bg-sage"></div>
+            </div>
+            <div class="py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate">
+                <p>Baseline Tennis Club &middot; Painel Administrativo</p>
+                <p>Template Django</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Controle do menu mobile -->
+    <script>
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const iconMenu = document.getElementById("icon-menu");
+        const iconClose = document.getElementById("icon-close");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+            mobileMenuBtn.setAttribute("aria-expanded", String(!expanded));
+            mobileMenu.classList.toggle("hidden");
+            iconMenu.classList.toggle("hidden");
+            iconClose.classList.toggle("hidden");
+        });
+    </script>
 </body>
 </html>
